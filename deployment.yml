@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: swiggy-app
+  name: zomato-app
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
-      app: app
+      app: myapp
   template:
     metadata:
       labels:
-        app: app
+        app: myapp
     spec:
       containers:
-      - name: cont-2
-        image: shaikmustafa/cycle
+      - name: cont-1
+        image: shaikmustafa/dm
         ports:
         - containerPort: 80
 
@@ -23,12 +23,12 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: devops
+  name: myservice
 spec:
   type: NodePort
   selector:
-    app: app
+    app: myapp
   ports:
     - port: 8080
       targetPort: 80
-      nodePort: 30005
+      nodePort: 30001
